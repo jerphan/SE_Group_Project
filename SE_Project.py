@@ -1,30 +1,3 @@
-"""
-SE_Project_AutoGen_0_7_5_v2.py - AutoGen 0.7.5 version (small-model friendly)
-
-This program uses Ollama and AutoGen AgentChat to:
-1. Generate use cases and a use-case diagram.
-2. Generate use-case specifications.
-3. Generate a class diagram.
-4. Generate sequence diagrams.
-5. Review the design artifacts.
-6. Generate and test a Python CLI application.
-
-WHY THIS VERSION EXISTS
------------------------
-Small models such as llama3.2:3b are unreliable at multi-step tool calling.
-In the original version the model often wrote Python code that *pretended* to
-call the save tools instead of calling them, so no files were created.
-
-In this version the model never touches the file system. Each agent only
-produces text (JSON or a code block). Python then validates that text, retries
-with feedback if it is wrong, and saves the files itself. PlantUML sources are
-built by Python from the validated JSON, so they are always syntactically
-valid.
-
-Install matching AutoGen packages with:
-    python -m pip install --upgrade "autogen-agentchat==0.7.5" "autogen-core==0.7.5" "autogen-ext[ollama]==0.7.5"
-"""
-
 from __future__ import annotations
 
 import ast
