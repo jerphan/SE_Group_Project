@@ -1,0 +1,12 @@
+@startuml
+title UC2 - View saved meal plans
+actor "User" as User
+participant "Storage" as Storage
+participant "MealPlan" as MealPlan
+User -> Storage : retrieve_all_meal_plans()
+Storage --> User : mealPlans
+User -> MealPlan : validate()
+MealPlan --> User : validationResult
+User -> Storage : retrieve_all_meal_plans()
+Storage --> User : mealPlans
+@enduml

@@ -1,0 +1,32 @@
+{
+  "actors": [
+    "User"
+  ],
+  "use_cases": [
+    {
+      "id": "UC1",
+      "name": "Create a meal plan",
+      "actor": "User"
+    },
+    {
+      "id": "UC2",
+      "name": "View saved meal plans",
+      "actor": "User"
+    },
+    {
+      "id": "UC3",
+      "name": "Create a grocery list",
+      "actor": "User"
+    },
+    {
+      "id": "UC4",
+      "name": "View saved grocery lists",
+      "actor": "User"
+    },
+    {
+      "id": "UC5",
+      "name": "Quit the application",
+      "actor": "User"
+    }
+  ]
+}

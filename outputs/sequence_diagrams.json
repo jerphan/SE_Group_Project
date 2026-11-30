@@ -1,0 +1,214 @@
+{
+  "sequence_diagrams": [
+    {
+      "use_case_id": "UC1",
+      "title": "Create a meal plan",
+      "messages": [
+        {
+          "from": "User",
+          "to": "MealPlan",
+          "label": "add_dietary_restriction(\"vegan\")",
+          "type": "call"
+        },
+        {
+          "from": "User",
+          "to": "MealPlan",
+          "label": "validate()",
+          "type": "call"
+        },
+        {
+          "from": "User",
+          "to": "MealPlan",
+          "label": "save()",
+          "type": "call"
+        },
+        {
+          "from": "MealPlan",
+          "to": "Storage",
+          "label": "persist_meal_plan(mealPlan)",
+          "type": "call"
+        },
+        {
+          "from": "Storage",
+          "to": "MealPlan",
+          "label": "persisted",
+          "type": "return"
+        },
+        {
+          "from": "MealPlan",
+          "to": "User",
+          "label": "confirmation",
+          "type": "return"
+        }
+      ]
+    },
+    {
+      "use_case_id": "UC2",
+      "title": "View saved meal plans",
+      "messages": [
+        {
+          "from": "User",
+          "to": "Storage",
+          "label": "retrieve_all_meal_plans()",
+          "type": "call"
+        },
+        {
+          "from": "Storage",
+          "to": "User",
+          "label": "mealPlans",
+          "type": "return"
+        },
+        {
+          "from": "User",
+          "to": "MealPlan",
+          "label": "validate()",
+          "type": "call"
+        },
+        {
+          "from": "MealPlan",
+          "to": "User",
+          "label": "validationResult",
+          "type": "return"
+        },
+        {
+          "from": "User",
+          "to": "Storage",
+          "label": "retrieve_all_meal_plans()",
+          "type": "call"
+        },
+        {
+          "from": "Storage",
+          "to": "User",
+          "label": "mealPlans",
+          "type": "return"
+        }
+      ]
+    },
+    {
+      "use_case_id": "UC3",
+      "title": "Create a grocery list",
+      "messages": [
+        {
+          "from": "User",
+          "to": "GroceryList",
+          "label": "add_item(\"Milk\")",
+          "type": "call"
+        },
+        {
+          "from": "GroceryList",
+          "to": "User",
+          "label": "item added",
+          "type": "return"
+        },
+        {
+          "from": "User",
+          "to": "GroceryList",
+          "label": "add_item(\"Eggs\")",
+          "type": "call"
+        },
+        {
+          "from": "GroceryList",
+          "to": "User",
+          "label": "item added",
+          "type": "return"
+        },
+        {
+          "from": "User",
+          "to": "GroceryList",
+          "label": "save()",
+          "type": "call"
+        },
+        {
+          "from": "GroceryList",
+          "to": "Storage",
+          "label": "persist_grocery_list(this)",
+          "type": "return"
+        },
+        {
+          "from": "Storage",
+          "to": "GroceryList",
+          "label": "persistence complete",
+          "type": "return"
+        },
+        {
+          "from": "GroceryList",
+          "to": "User",
+          "label": "list saved",
+          "type": "return"
+        }
+      ]
+    },
+    {
+      "use_case_id": "UC4",
+      "title": "View saved grocery lists",
+      "messages": [
+        {
+          "from": "User",
+          "to": "Storage",
+          "label": "retrieve_all_grocery_lists()",
+          "type": "call"
+        },
+        {
+          "from": "Storage",
+          "to": "User",
+          "label": "retrieve_all_grocery_lists()",
+          "type": "return"
+        },
+        {
+          "from": "GroceryList",
+          "to": "GroceryList",
+          "label": "add_item()",
+          "type": "call"
+        },
+        {
+          "from": "GroceryList",
+          "to": "GroceryList",
+          "label": "save()",
+          "type": "call"
+        },
+        {
+          "from": "Storage",
+          "to": "Storage",
+          "label": "persist_grocery_list()",
+          "type": "call"
+        },
+        {
+          "from": "MealPlan",
+          "to": "MealPlan",
+          "label": "validate()",
+          "type": "call"
+        }
+      ]
+    },
+    {
+      "use_case_id": "UC5",
+      "title": "Quit the application",
+      "messages": [
+        {
+          "from": "User",
+          "to": "MealPlan",
+          "label": "validate()",
+          "type": "call"
+        },
+        {
+          "from": "MealPlan",
+          "to": "Storage",
+          "label": "persist_meal_plan(MealPlan)",
+          "type": "return"
+        },
+        {
+          "from": "User",
+          "to": "GroceryList",
+          "label": "save()",
+          "type": "call"
+        },
+        {
+          "from": "GroceryList",
+          "to": "Storage",
+          "label": "persist_grocery_list(GroceryList)",
+          "type": "return"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+@startuml
+title UC3 - Create a grocery list
+actor "User" as User
+participant "GroceryList" as GroceryList
+participant "Storage" as Storage
+User -> GroceryList : add_item("Milk")
+GroceryList --> User : item added
+User -> GroceryList : add_item("Eggs")
+GroceryList --> User : item added
+User -> GroceryList : save()
+GroceryList --> Storage : persist_grocery_list(this)
+Storage --> GroceryList : persistence complete
+GroceryList --> User : list saved
+@enduml

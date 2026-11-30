@@ -1,0 +1,13 @@
+@startuml
+title UC4 - View saved grocery lists
+actor "User" as User
+participant "Storage" as Storage
+participant "GroceryList" as GroceryList
+participant "MealPlan" as MealPlan
+User -> Storage : retrieve_all_grocery_lists()
+Storage --> User : retrieve_all_grocery_lists()
+GroceryList -> GroceryList : add_item()
+GroceryList -> GroceryList : save()
+Storage -> Storage : persist_grocery_list()
+MealPlan -> MealPlan : validate()
+@enduml

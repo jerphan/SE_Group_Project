@@ -1,0 +1,11 @@
+@startuml
+title UC5 - Quit the application
+actor "User" as User
+participant "MealPlan" as MealPlan
+participant "Storage" as Storage
+participant "GroceryList" as GroceryList
+User -> MealPlan : validate()
+MealPlan --> Storage : persist_meal_plan(MealPlan)
+User -> GroceryList : save()
+GroceryList --> Storage : persist_grocery_list(GroceryList)
+@enduml

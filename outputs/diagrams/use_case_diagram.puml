@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+actor "User" as User
+rectangle "Meal Plan and Grocery List App" {
+  usecase "Create a meal plan" as UC1
+  usecase "View saved meal plans" as UC2
+  usecase "Create a grocery list" as UC3
+  usecase "View saved grocery lists" as UC4
+  usecase "Quit the application" as UC5
+}
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+@enduml

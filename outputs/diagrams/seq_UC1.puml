@@ -1,0 +1,12 @@
+@startuml
+title UC1 - Create a meal plan
+actor "User" as User
+participant "MealPlan" as MealPlan
+participant "Storage" as Storage
+User -> MealPlan : add_dietary_restriction("vegan")
+User -> MealPlan : validate()
+User -> MealPlan : save()
+MealPlan -> Storage : persist_meal_plan(mealPlan)
+Storage --> MealPlan : persisted
+MealPlan --> User : confirmation
+@enduml

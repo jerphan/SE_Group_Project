@@ -1,0 +1,130 @@
+{
+  "use_case_specs": [
+    {
+      "id": "UC1",
+      "name": "Create a meal plan",
+      "actor": "User",
+      "preconditions": [
+        "User has launched the application and is presented with the main menu."
+      ],
+      "main_flow": [
+        "Step 1: User selects 'Create a meal plan' from the main menu.",
+        "Step 2: System prompts user to enter a name for the new meal plan.",
+        "Step 3: System prompts user to input daily calorie goal (integer).",
+        "Step 4: System prompts user to input daily protein goal in grams (float or integer).",
+        "Step 5: System prompts user to input daily carbohydrate goal in grams.",
+        "Step 6: System prompts user to input daily fiber goal in grams.",
+        "Step 7: System prompts user to input daily fat goal in grams.",
+        "Step 8: System asks if the user wants to add dietary restrictions (yes/no). If yes, prompt for a comma\u2011separated list of restrictions; otherwise skip.",
+        "Step 9: System validates all entered values and saves the meal plan with its name, nutritional goals, and any dietary restrictions to persistent storage.",
+        "Step 10: System displays a confirmation message that the meal plan has been saved and returns to the main menu."
+      ],
+      "alternate_flows": [
+        "Alternate Flow A \u2013 User cancels during input: If at any prompt the user enters 'cancel', the system aborts creation, discards any entered data for this session, informs the user of cancellation, and returns to the main menu.",
+        "Alternate Flow B \u2013 Invalid input: If a numeric goal is not a valid number or falls outside reasonable bounds (e.g., negative values), the system prompts the user again with an error message until a valid value is provided. For dietary restrictions, if the format is incorrect, re\u2011prompt for correct comma\u2011separated list."
+      ],
+      "postconditions": [
+        "A new meal plan record exists in storage with the specified name, daily calorie, protein, carb, fiber, and fat goals, plus any dietary restrictions entered by the user.",
+        "The application returns to the main menu ready for further actions."
+      ]
+    },
+    {
+      "id": "UC2",
+      "name": "View saved meal plans",
+      "actor": "User",
+      "preconditions": [
+        "User is running the command line interface and has access to the main menu.",
+        "The system has stored zero or more meal plans in its database."
+      ],
+      "main_flow": [
+        "Step 1: User selects \"View saved meal plans\" from the main menu.",
+        "Step 2: The application retrieves all saved meal plan records and displays them as a numbered list, showing each plan\u2019s name (or title) and creation date.",
+        "Step 3: If one or more meal plans exist, the user is prompted to enter the number of a plan to view its details or to press Enter to return to the main menu.",
+        "Step 4: Upon entering a valid number, the application displays the full details of that meal plan, including daily calorie, protein, carb, fiber, and fat goals as well as any dietary restrictions specified by the user.",
+        "Step 5: After viewing the details, the user is prompted again to select another plan or return to the main menu."
+      ],
+      "alternate_flows": [
+        "A1: No saved meal plans exist \u2013 the application displays \"No saved meal plans found.\" and offers a prompt to return to the main menu.",
+        "A2: User enters an invalid selection (non\u2011numeric input, number out of range) \u2013 the system shows an error message such as \"Invalid choice. Please enter a valid plan number or press Enter to go back.\" and re-displays the list.",
+        "A3: User presses Enter without selecting a plan \u2013 the application returns directly to the main menu."
+      ],
+      "postconditions": [
+        "The user has viewed one or more meal plans (if any exist).",
+        "No data is modified; the state of saved meal plans remains unchanged."
+      ]
+    },
+    {
+      "id": "UC3",
+      "name": "Create a grocery list",
+      "actor": "User",
+      "preconditions": [
+        "User is at the main menu of the application."
+      ],
+      "main_flow": [
+        "1. User selects 'Create a grocery list' from the main menu.",
+        "2. System prompts: 'Enter a name for your new grocery list:'",
+        "3. User enters a non-empty string as the list name.",
+        "4. System confirms creation and displays: 'Grocery list \"<name>\" created. Add items or type DONE to finish.'",
+        "5a. If user chooses to add an item, system prompts: 'Enter item name (or type DONE to finish):'",
+        "6a. User enters the item name.",
+        "7a. System adds the item to the current list and returns to step 5a.",
+        "5b. If user types DONE at any prompt for adding items, system proceeds to save the list.",
+        "8. System saves the grocery list with its name and all added items.",
+        "9. System displays: 'Grocery list \"<name>\" saved successfully.'",
+        "10. User is returned to the main menu."
+      ],
+      "alternate_flows": [
+        "A1. If user enters an empty string for the list name, system prompts again until a non-empty name is provided.",
+        "A2. If the entered list name already exists, system asks: 'List \"<name>\" already exists. Overwrite? (Y/N)'. - If user selects Y, existing list is overwritten; if N, user is prompted to enter a new name.",
+        "B1. User can type DONE at the item prompt without adding any items; system saves an empty grocery list.",
+        "C1. At any input prompt, user types 'cancel' (or presses Ctrl+C) to abort creation and return to main menu."
+      ],
+      "postconditions": [
+        "A grocery list with the specified name and all added items is stored persistently.",
+        "The application returns control to the main menu for further actions."
+      ]
+    },
+    {
+      "id": "UC4",
+      "name": "View saved grocery lists",
+      "actor": "User",
+      "preconditions": [
+        "The user has launched the application and reached the main menu.",
+        "At least one grocery list may exist in storage."
+      ],
+      "main_flow": [
+        "User selects 'View saved grocery lists' from the main menu.",
+        "Application retrieves all stored grocery lists from persistent storage.",
+        "If any lists are found, the application displays a numbered list of each grocery list name (and optionally creation date).",
+        "The user is presented with an option to return to the main menu by pressing 'b' or similar.",
+        "User presses the key to return to the main menu."
+      ],
+      "alternate_flows": [
+        "If no grocery lists are found, application displays a message: \"No saved grocery lists available.\"",
+        "The user is then prompted to press any key to return to the main menu."
+      ],
+      "postconditions": [
+        "All previously stored grocery lists remain unchanged.",
+        "User returns to the main menu ready for another action."
+      ]
+    },
+    {
+      "id": "UC5",
+      "name": "Quit the application",
+      "actor": "User",
+      "preconditions": [
+        "User is currently interacting with the command line interface of the application (e.g., at the Main Menu or any submenu)."
+      ],
+      "main_flow": [
+        "Step 1: User selects the 'Quit' option from the main menu.",
+        "Step 2: The application terminates, closing all resources and ending the session."
+      ],
+      "alternate_flows": [
+        "Alternate Flow A: If the application prompts for confirmation before quitting, user chooses 'No'; the application returns to the previous menu without exiting."
+      ],
+      "postconditions": [
+        "The application has closed; any data previously saved remains persisted."
+      ]
+    }
+  ]
+}

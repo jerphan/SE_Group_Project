@@ -1,0 +1,38 @@
+@startuml
+class MealPlan {
+  +name: str
+  +calorieGoal: int
+  +proteinGoal: float
+  +carbGoal: float
+  +fiberGoal: float
+  +fatGoal: float
+  +creationDate: date
+  +dietaryRestrictions: List[DietaryRestriction]
+  +add_dietary_restriction(text)
+  +validate()
+  +save()
+}
+class DietaryRestriction {
+  +text: str
+}
+class GroceryList {
+  +name: str
+  +items: List[GroceryItem]
+  +creationDate: date
+  +add_item(name)
+  +save()
+}
+class GroceryItem {
+  +name: str
+}
+class Storage {
+  +persist_meal_plan(mealPlan)
+  +retrieve_all_meal_plans()
+  +persist_grocery_list(groceryList)
+  +retrieve_all_grocery_lists()
+}
+MealPlan *-- DietaryRestriction : has
+GroceryList *-- GroceryItem : contains
+Storage o-- MealPlan : stores
+Storage o-- GroceryList : stores
+@enduml

@@ -1,0 +1,7 @@
+{
+  "automated_issues": [
+    "Class DietaryRestriction never appears in any sequence diagram.",
+    "Class GroceryItem never appears in any sequence diagram."
+  ],
+  "model_summary": "The design captures the core use cases\u2014creating and viewing meal plans, creating and viewing grocery lists, and quitting\u2014but its sequence diagrams are incomplete because two key classes never appear in any interaction flow. The `DietaryRestriction` class is defined but not used; it should be incorporated when a user creates or edits a meal plan so that restrictions can filter recipes and generate compliant grocery items. Likewise, the `GroceryItem` class is missing from all diagrams; adding a step where the system translates selected meals into individual grocery items will make this class relevant and allow proper persistence in `Storage`. The `MealPlan`, `GroceryList`, and `Storage` classes are correctly positioned but should be shown interacting with each other to persist data across sessions. To fix these gaps, update at least two sequence diagrams: one for \u201cCreate a meal plan\u201d that includes applying dietary restrictions and generating grocery items, and another for \u201cCreate a grocery list\u201d that shows how individual `GroceryItem` objects are added to the list before being stored. This will align the class diagram with actual runtime behavior and ensure all classes have demonstrable responsibilities."
+}

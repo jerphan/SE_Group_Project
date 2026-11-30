@@ -1,0 +1,84 @@
+{
+  "classes": [
+    {
+      "name": "MealPlan",
+      "attributes": [
+        "name: str",
+        "calorieGoal: int",
+        "proteinGoal: float",
+        "carbGoal: float",
+        "fiberGoal: float",
+        "fatGoal: float",
+        "creationDate: date",
+        "dietaryRestrictions: List[DietaryRestriction]"
+      ],
+      "methods": [
+        "add_dietary_restriction(text)",
+        "validate()",
+        "save()"
+      ]
+    },
+    {
+      "name": "DietaryRestriction",
+      "attributes": [
+        "text: str"
+      ],
+      "methods": []
+    },
+    {
+      "name": "GroceryList",
+      "attributes": [
+        "name: str",
+        "items: List[GroceryItem]",
+        "creationDate: date"
+      ],
+      "methods": [
+        "add_item(name)",
+        "save()"
+      ]
+    },
+    {
+      "name": "GroceryItem",
+      "attributes": [
+        "name: str"
+      ],
+      "methods": []
+    },
+    {
+      "name": "Storage",
+      "attributes": [],
+      "methods": [
+        "persist_meal_plan(mealPlan)",
+        "retrieve_all_meal_plans()",
+        "persist_grocery_list(groceryList)",
+        "retrieve_all_grocery_lists()"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "MealPlan",
+      "to": "DietaryRestriction",
+      "type": "composition",
+      "label": "has"
+    },
+    {
+      "from": "GroceryList",
+      "to": "GroceryItem",
+      "type": "composition",
+      "label": "contains"
+    },
+    {
+      "from": "Storage",
+      "to": "MealPlan",
+      "type": "aggregation",
+      "label": "stores"
+    },
+    {
+      "from": "Storage",
+      "to": "GroceryList",
+      "type": "aggregation",
+      "label": "stores"
+    }
+  ]
+}
